@@ -1,6 +1,11 @@
-<img src="assets/snake.svg" width="100%" alt="A snake eating my GitHub contributions from the last year">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/intro-dark.svg">
+  <img src="assets/intro-light.svg" width="100%" alt="Hi, I’m Irfan. I build mobile and web apps.">
+</picture>
 
 **[Portfolio](https://irfan106-portfolio.netlify.app)** &nbsp;·&nbsp; **[Resume](https://irfan106-portfolio.netlify.app/Irfan_Ali_Resume.pdf)** &nbsp;·&nbsp; **[LinkedIn](https://www.linkedin.com/in/irfan106/)**
+
+<img src="assets/snake.svg" width="100%" alt="A snake eating my GitHub contributions from the last year">
 
 ### Skills
 

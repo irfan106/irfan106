@@ -1,48 +1,54 @@
-```text
-irfan@github:~$ cat about.txt
+<img src="assets/snake.svg" width="100%" alt="A snake eating my GitHub contributions from the last year">
 
-mobile   React Native, Expo, Kotlin
-web      React, Next.js, TypeScript
-backend  Node.js, Express, GraphQL
-data     Firestore, WebSockets, AWS
-ai       Claude Code, Cursor, MCP
+**[Portfolio](https://irfan106-portfolio.netlify.app)** &nbsp;·&nbsp; **[Resume](https://irfan106-portfolio.netlify.app/Irfan_Ali_Resume.pdf)** &nbsp;·&nbsp; **[LinkedIn](https://www.linkedin.com/in/irfan106/)**
 
-shipped  15+ apps and websites
-solved   1,000+ coding problems
-awards   hackathon win, runner-up
-```
+### Skills
 
-[Portfolio](https://irfan106-portfolio.netlify.app) · [Resume](https://irfan106-portfolio.netlify.app/Irfan_Ali_Resume.pdf) · [LinkedIn](https://www.linkedin.com/in/irfan106/)
+<p>
+  <img src="assets/skills/react-native.svg" width="72" height="72" alt="React Native">
+  <img src="assets/skills/react.svg" width="72" height="72" alt="React">
+  <img src="assets/skills/next-js.svg" width="72" height="72" alt="Next.js">
+  <img src="assets/skills/typescript.svg" width="72" height="72" alt="TypeScript">
+  <img src="assets/skills/javascript.svg" width="72" height="72" alt="JavaScript">
+  <img src="assets/skills/expo.svg" width="72" height="72" alt="Expo">
+  <img src="assets/skills/kotlin.svg" width="72" height="72" alt="Kotlin">
+  <img src="assets/skills/redux.svg" width="72" height="72" alt="Redux">
+  <img src="assets/skills/react-query.svg" width="72" height="72" alt="React Query">
+  <img src="assets/skills/tailwind.svg" width="72" height="72" alt="Tailwind">
+  <img src="assets/skills/node-js.svg" width="72" height="72" alt="Node.js">
+  <img src="assets/skills/express.svg" width="72" height="72" alt="Express">
+  <img src="assets/skills/graphql.svg" width="72" height="72" alt="GraphQL">
+  <img src="assets/skills/firebase.svg" width="72" height="72" alt="Firebase">
+  <img src="assets/skills/aws.svg" width="72" height="72" alt="AWS">
+  <img src="assets/skills/python.svg" width="72" height="72" alt="Python">
+  <img src="assets/skills/docker.svg" width="72" height="72" alt="Docker">
+  <img src="assets/skills/git.svg" width="72" height="72" alt="Git">
+  <img src="assets/skills/claude-code.svg" width="72" height="72" alt="Claude Code">
+  <img src="assets/skills/cursor.svg" width="72" height="72" alt="Cursor">
+</p>
 
-### Things I’ve built
+### Trophies
 
-**[Vaultlet](https://github.com/irfan106/vaultlet)**: an offline Android vault for cards, IDs, and documents.<br>
-The vault key is tied to the PIN (scrypt) and a hardware-backed key in the Android Keystore. 5 custom Kotlin modules, 300+ tests, and no internet permission.<br>
-`React Native` `Expo` `Kotlin` `SQLCipher`
+<p>
+  <img src="assets/trophies/hackathon-2024.svg" width="132" height="124" alt="Winner, Hackathon 2024">
+  <img src="assets/trophies/hackathon-2025.svg" width="132" height="124" alt="Runner-up, AI Hackathon 2025">
+  <img src="assets/trophies/problems.svg" width="132" height="124" alt="1,000+ coding problems solved">
+  <img src="assets/trophies/contributions.svg" width="132" height="124" alt="Total GitHub contributions">
+  <img src="assets/trophies/streak.svg" width="132" height="124" alt="Longest GitHub contribution streak">
+  <img src="assets/trophies/repositories.svg" width="132" height="124" alt="Public repositories">
+</p>
 
-**[It’s Your Story](https://itsyourstory.co.in/)**: a community for writing and reading stories.<br>
-GraphQL API with ownership checks on the server, a moderation queue built on Firestore transactions, and a listen mode that detects Hindi or English.<br>
-`React` `TypeScript` `Apollo Server` `Firestore`
+### Projects
 
-**[Pivot Edge](https://play.google.com/store/apps/details?id=com.birlapivot.edge)**: Birla Pivot’s mobile app for field-sales teams.<br>
-I built the WebSocket chat (optimistic updates, exponential backoff, heartbeat watchdog), native Cognito sign-in with PKCE, and a Kotlin module that matches call recordings to leads.<br>
-`React Native` `Expo` `Kotlin` `WebSockets`
-
-**[BuildFrom](https://buildfrom.netlify.app/)**: people post problems, vote, and builders pick what is worth building. [[code]](https://github.com/irfan106/buildfrom)<br>
-Time-decay ranking, a logarithmic demand score, and one GraphQL API that runs on Express in development and as a serverless function in production.<br>
-`React` `TypeScript` `GraphQL` `WebGL`
-
-**[Halal World](https://halal-world.co.in/)**: a travel site for Muslims visiting Japan, South Korea, and Canada. [[code]](https://github.com/irfan106/halalworldfrontend)<br>
-Breadth-first search for train routes, food labels checked against 297 additives in three languages, and about 1,600 pages generated at build time.<br>
-`React` `GraphQL` `Express` `Firestore`
-
-**[Cricket Score Predictor](https://cricket-innings-predictor.onrender.com/)**: predicts an innings total from the score partway through. [[code]](https://github.com/irfan106/cricket-score-predictor)<br>
-One model per format, tested only on whole innings it had never seen, after I found and removed data leakage in the original split.<br>
-`Python` `scikit-learn` `FastAPI` `React`
-
-**[False Floor](https://false-floor.netlify.app)**: a browser puzzle game where you cannot trust the floor.<br>
-A breadth-first search solver plays every floor during the build. If one cannot be finished, the build stops.<br>
-`Unity` `C#` `WebAssembly`
+| Project | What it is |
+| :-- | :-- |
+| **[Vaultlet](https://github.com/irfan106/vaultlet)** | Offline Android vault for cards, IDs, and documents<br><sub>React Native, Kotlin, SQLCipher</sub> |
+| **[It’s Your Story](https://itsyourstory.co.in/)** | Community for writing, reading, and listening to stories<br><sub>React, GraphQL, Firestore</sub> |
+| **[Pivot Edge](https://play.google.com/store/apps/details?id=com.birlapivot.edge)** | Birla Pivot’s mobile app for field-sales teams<br><sub>React Native, Kotlin, WebSockets</sub> |
+| **[False Floor](https://false-floor.netlify.app)** | Browser puzzle game where you cannot trust the floor<br><sub>Unity, C#, WebAssembly</sub> |
+| **[BuildFrom](https://buildfrom.netlify.app/)** | People post problems, builders pick what to build<br><sub>React, GraphQL, WebGL</sub> |
+| **[Halal World](https://halal-world.co.in/)** | Halal food and prayer places for travellers<br><sub>React, GraphQL, Express</sub> |
+| **[Cricket Score Predictor](https://cricket-innings-predictor.onrender.com/)** | Predicts an innings total from the score partway through<br><sub>Python, scikit-learn, FastAPI</sub> |
 
 [See all projects](https://irfan106-portfolio.netlify.app/projects)
 

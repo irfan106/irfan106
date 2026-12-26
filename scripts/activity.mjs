@@ -147,20 +147,33 @@ ${Array.from({ length: LENGTH }, (_, index) => {
 // ─── Trophies ───────────────────────────────────────────────
 const TONES = { gold: ["#e3b341", "#9a6700"], silver: ["#b7c0ca", "#6e7781"], green: ["#3fb950", "#1a7f37"] };
 const trophies = [
-  { file: "hackathon-2024", icon: "trophy", tone: "gold", value: "Winner", label: "Hackathon 2024" },
-  { file: "hackathon-2025", icon: "medal", tone: "silver", value: "Runner-up", label: "AI Hackathon 2025" },
-  { file: "problems", icon: "code", tone: "green", value: "1,000+", label: "coding problems" },
-  { file: "contributions", icon: "graph", tone: "green", value: total.toLocaleString("en-US"), label: "total contributions" },
-  { file: "streak", icon: "flame", tone: "green", value: `${longestStreak} days`, label: "longest streak" },
-  { file: "repositories", icon: "repo", tone: "green", value: user.repositories.totalCount, label: "public repos" },
+  { icon: "trophy", tone: "gold", value: "Winner", label: "Hackathon 2024" },
+  { icon: "medal", tone: "silver", value: "Runner-up", label: "AI Hackathon 2025" },
+  { icon: "code", tone: "green", value: "1,000+", label: "coding problems" },
+  { icon: "graph", tone: "green", value: total.toLocaleString("en-US"), label: "total contributions" },
+  { icon: "flame", tone: "green", value: `${longestStreak} days`, label: "longest streak" },
+  { icon: "repo", tone: "green", value: user.repositories.totalCount, label: "public repos" },
 ];
-for (const { file, icon, tone, value, label } of trophies) {
-  const [dark, light] = TONES[tone];
+const TILE_HEIGHT = 124;
+const drawTrophies = (path, columnCount, sheetWidth, gap) => {
+  const tileWidth = (sheetWidth - gap * (columnCount - 1)) / columnCount;
+  const rowCount = Math.ceil(trophies.length / columnCount);
+  const sheetHeight = rowCount * TILE_HEIGHT + (rowCount - 1) * gap;
+  const middle = tileWidth / 2;
   save(
-    `trophies/${file}`,
-    `<svg xmlns="http://www.w3.org/2000/svg" width="132" height="124" viewBox="0 0 132 124" role="img" aria-label="${value} ${label}">
-<style>.t{fill:#161b22;stroke:#30363d}.i{color:${dark};fill:${dark}}text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}.v{fill:#f0f6fc;font-size:20px;font-weight:700}.l{fill:#9198a1;font-size:11.5px}@media(prefers-color-scheme:light){.t{fill:#f6f8fa;stroke:#d1d9e0}.i{color:${light};fill:${light}}.v{fill:#1f2328}.l{fill:#59636e}}</style>
-<rect class="t" x=".5" y=".5" width="131" height="123" rx="10"/><svg class="i" x="48" y="14" width="36" height="36" viewBox="${icons[icon].box}">${icons[icon].body}</svg>
-<text class="v" x="66" y="80" text-anchor="middle">${value}</text><text class="l" x="66" y="102" text-anchor="middle">${label}</text></svg>`,
+    path,
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${sheetWidth}" height="${sheetHeight}" viewBox="0 0 ${sheetWidth} ${sheetHeight}" role="img" aria-label="${trophies.map(({ value, label }) => `${value} ${label}`).join(", ")}">
+<style>.t{fill:#161b22;stroke:#30363d}text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;text-anchor:middle}.v{fill:#f0f6fc;font-size:20px;font-weight:700}.l{fill:#9198a1;font-size:11.5px}${Object.entries(TONES).map(([tone, [dark]]) => `.${tone}{color:${dark};fill:${dark}}`).join("")}
+@media(prefers-color-scheme:light){.t{fill:#f6f8fa;stroke:#d1d9e0}.v{fill:#1f2328}.l{fill:#59636e}${Object.entries(TONES).map(([tone, [, light]]) => `.${tone}{color:${light};fill:${light}}`).join("")}}</style>
+${trophies
+  .map(({ icon, tone, value, label }, index) => {
+    const x = (index % columnCount) * (tileWidth + gap);
+    const y = Math.floor(index / columnCount) * (TILE_HEIGHT + gap);
+    return `<g transform="translate(${x} ${y})"><rect class="t" x=".5" y=".5" width="${tileWidth - 1}" height="${TILE_HEIGHT - 1}" rx="10"/><svg class="${tone}" x="${middle - 18}" y="14" width="36" height="36" viewBox="${icons[icon].box}">${icons[icon].body}</svg><text class="v" x="${middle}" y="80">${value}</text><text class="l" x="${middle}" y="102">${label}</text></g>`;
+  })
+  .join("\n")}
+</svg>`,
   );
-}
+};
+drawTrophies("trophies", 6, 831, 9);
+drawTrophies("trophies-mobile", 2, 308, 8);

@@ -1,51 +1,39 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/intro-dark.svg">
-  <img src="assets/intro-light.svg" width="100%" alt="Hi, I’m Irfan. I take ideas all the way to production.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/irfan106/irfan106/main/assets/intro-dark.svg">
+  <img src="https://raw.githubusercontent.com/irfan106/irfan106/main/assets/intro-light.svg" width="831" height="184" alt="Hi, I’m Irfan. I take ideas all the way to production.">
 </picture>
 
 <p>
-  <a href="https://irfan106-portfolio.netlify.app"><img src="assets/links/portfolio.svg" width="136" height="58" alt="Portfolio"></a>&nbsp;
-  <a href="https://irfan106-portfolio.netlify.app/Irfan_Ali_Resume.pdf"><img src="assets/links/resume.svg" width="136" height="58" alt="Resume"></a>&nbsp;
-  <a href="https://www.linkedin.com/in/irfan106/"><img src="assets/links/linkedin.svg" width="136" height="58" alt="LinkedIn"></a>
+  <a href="https://irfan106-portfolio.netlify.app"><img src="https://raw.githubusercontent.com/irfan106/irfan106/main/assets/links/portfolio.svg" width="136" height="58" alt="Portfolio"></a>&nbsp;
+  <a href="https://irfan106-portfolio.netlify.app/Irfan_Ali_Resume.pdf"><img src="https://raw.githubusercontent.com/irfan106/irfan106/main/assets/links/resume.svg" width="136" height="58" alt="Resume"></a>&nbsp;
+  <a href="https://www.linkedin.com/in/irfan106/"><img src="https://raw.githubusercontent.com/irfan106/irfan106/main/assets/links/linkedin.svg" width="136" height="58" alt="LinkedIn"></a>
 </p>
 
-<img src="assets/snake.svg" width="100%" alt="A snake eating my GitHub contributions from the last year">
+<img src="https://raw.githubusercontent.com/irfan106/irfan106/main/assets/snake.svg" width="828" height="138" alt="A snake eating my GitHub contributions from the last year">
+
+### Career
+
+<picture>
+  <source media="(max-width: 1011px)" srcset="https://raw.githubusercontent.com/irfan106/irfan106/main/assets/career-mobile.svg" width="308" height="354">
+  <source media="(min-width: 1012px)" srcset="https://raw.githubusercontent.com/irfan106/irfan106/main/assets/career.svg" width="831" height="172">
+  <img src="https://raw.githubusercontent.com/irfan106/irfan106/main/assets/career.svg" alt="Software Engineer at Birla Pivot (Aditya Birla Group), June 2024 to October 2026. Software Development Intern at Visual Alpha, March to October 2023. B.Tech in Engineering Physics, Delhi Technological University, 2020 to 2024.">
+</picture>
 
 ### Skills
 
-<p>
-  <img src="assets/skills/react-native.svg" width="72" height="72" alt="React Native">
-  <img src="assets/skills/react.svg" width="72" height="72" alt="React">
-  <img src="assets/skills/next-js.svg" width="72" height="72" alt="Next.js">
-  <img src="assets/skills/typescript.svg" width="72" height="72" alt="TypeScript">
-  <img src="assets/skills/javascript.svg" width="72" height="72" alt="JavaScript">
-  <img src="assets/skills/expo.svg" width="72" height="72" alt="Expo">
-  <img src="assets/skills/kotlin.svg" width="72" height="72" alt="Kotlin">
-  <img src="assets/skills/redux.svg" width="72" height="72" alt="Redux">
-  <img src="assets/skills/react-query.svg" width="72" height="72" alt="React Query">
-  <img src="assets/skills/tailwind.svg" width="72" height="72" alt="Tailwind">
-  <img src="assets/skills/node-js.svg" width="72" height="72" alt="Node.js">
-  <img src="assets/skills/express.svg" width="72" height="72" alt="Express">
-  <img src="assets/skills/graphql.svg" width="72" height="72" alt="GraphQL">
-  <img src="assets/skills/firebase.svg" width="72" height="72" alt="Firebase">
-  <img src="assets/skills/aws.svg" width="72" height="72" alt="AWS">
-  <img src="assets/skills/python.svg" width="72" height="72" alt="Python">
-  <img src="assets/skills/docker.svg" width="72" height="72" alt="Docker">
-  <img src="assets/skills/git.svg" width="72" height="72" alt="Git">
-  <img src="assets/skills/claude-code.svg" width="72" height="72" alt="Claude Code">
-  <img src="assets/skills/cursor.svg" width="72" height="72" alt="Cursor">
-</p>
+<picture>
+  <source media="(max-width: 1011px)" srcset="https://raw.githubusercontent.com/irfan106/irfan106/main/assets/skills-mobile.svg" width="308" height="401">
+  <source media="(min-width: 1012px)" srcset="https://raw.githubusercontent.com/irfan106/irfan106/main/assets/skills.svg" width="831" height="159">
+  <img src="https://raw.githubusercontent.com/irfan106/irfan106/main/assets/skills.svg" alt="React Native, React, Next.js, TypeScript, JavaScript, Expo, Kotlin, Redux, React Query, Tailwind, Node.js, Express, GraphQL, Firebase, AWS, Python, Docker, Git, Claude Code, Cursor">
+</picture>
 
 ### Trophies
 
-<p>
-  <img src="assets/trophies/hackathon-2024.svg" width="132" height="124" alt="Winner, Hackathon 2024">
-  <img src="assets/trophies/hackathon-2025.svg" width="132" height="124" alt="Runner-up, AI Hackathon 2025">
-  <img src="assets/trophies/problems.svg" width="132" height="124" alt="1,000+ coding problems solved">
-  <img src="assets/trophies/contributions.svg" width="132" height="124" alt="Total GitHub contributions">
-  <img src="assets/trophies/streak.svg" width="132" height="124" alt="Longest GitHub contribution streak">
-  <img src="assets/trophies/repositories.svg" width="132" height="124" alt="Public repositories">
-</p>
+<picture>
+  <source media="(max-width: 1011px)" srcset="https://raw.githubusercontent.com/irfan106/irfan106/main/assets/trophies-mobile.svg" width="308" height="388">
+  <source media="(min-width: 1012px)" srcset="https://raw.githubusercontent.com/irfan106/irfan106/main/assets/trophies.svg" width="831" height="124">
+  <img src="https://raw.githubusercontent.com/irfan106/irfan106/main/assets/trophies.svg" alt="Winner, Hackathon 2024. Runner-up, AI Hackathon 2025. 1,000+ coding problems solved. Total GitHub contributions, longest streak, and public repositories.">
+</picture>
 
 ### Projects
 
@@ -60,21 +48,3 @@
 | **[Cricket Score Predictor](https://cricket-innings-predictor.onrender.com/)** | Predicts an innings total from the score partway through<br><sub>Python, scikit-learn, FastAPI</sub> |
 
 [See all projects](https://irfan106-portfolio.netlify.app/projects)
-
-### Career
-
-```text
-$ git log --graph career
-
-* Software Engineer
-|   Birla Pivot, 2024 – 2026
-|
-* Software Development Intern
-|   Visual Alpha, 2023
-|
-* Web Development Intern
-|   Genesis Virtue, 2022 – 2023
-|
-* B.Tech in Engineering Physics
-    DTU Delhi, 2020 – 2024
-```

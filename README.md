@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/irfan106/irfan106/main/assets/intro-dark.svg">
-  <img src="https://raw.githubusercontent.com/irfan106/irfan106/main/assets/intro-light.svg" width="831" height="184" alt="Hi, I’m Irfan. I take ideas all the way to production.">
+  <img src="https://raw.githubusercontent.com/irfan106/irfan106/main/assets/intro-light.svg" width="846" height="184" alt="Hi, I’m Irfan. I take ideas all the way to production.">
 </picture>
 
 <p>
@@ -9,32 +9,32 @@
   <a href="https://www.linkedin.com/in/irfan106/"><picture><source media="(min-width: 1px)" srcset="https://raw.githubusercontent.com/irfan106/irfan106/main/assets/links/linkedin.svg" width="136" height="58"><img src="https://raw.githubusercontent.com/irfan106/irfan106/main/assets/links/linkedin.svg" alt="LinkedIn"></picture></a>
 </p>
 
-<img src="https://raw.githubusercontent.com/irfan106/irfan106/main/assets/snake.svg" width="831" height="139" alt="A snake eating my GitHub contributions from the last year">
+<img src="https://raw.githubusercontent.com/irfan106/irfan106/main/assets/snake.svg" width="846" height="142" alt="A snake eating my GitHub contributions from the last year">
 
 ### Career
 
 <picture>
   <source media="(max-width: 1011px)" srcset="https://raw.githubusercontent.com/irfan106/irfan106/main/assets/career-mobile.svg" width="308" height="382">
-  <source media="(max-width: 1279px)" srcset="https://raw.githubusercontent.com/irfan106/irfan106/main/assets/career.svg">
-  <source media="(min-width: 1280px)" srcset="https://raw.githubusercontent.com/irfan106/irfan106/main/assets/career.svg" width="831" height="190">
+  <source media="(max-width: 1295px)" srcset="https://raw.githubusercontent.com/irfan106/irfan106/main/assets/career.svg" width="846">
+  <source media="(min-width: 1296px)" srcset="https://raw.githubusercontent.com/irfan106/irfan106/main/assets/career.svg" width="846" height="193">
   <img src="https://raw.githubusercontent.com/irfan106/irfan106/main/assets/career.svg" alt="Software Engineer at Birla Pivot (Aditya Birla Group), June 2024 to October 2026. Software Development Intern at Visual Alpha, March to October 2023. B.Tech in Engineering Physics, Delhi Technological University, 2020 to 2024.">
 </picture>
 
 ### Skills
 
 <picture>
-  <source media="(max-width: 1011px)" srcset="https://raw.githubusercontent.com/irfan106/irfan106/main/assets/skills-mobile.svg" width="308" height="401">
-  <source media="(max-width: 1279px)" srcset="https://raw.githubusercontent.com/irfan106/irfan106/main/assets/skills.svg">
-  <source media="(min-width: 1280px)" srcset="https://raw.githubusercontent.com/irfan106/irfan106/main/assets/skills.svg" width="831" height="159">
-  <img src="https://raw.githubusercontent.com/irfan106/irfan106/main/assets/skills.svg" alt="React Native, React, Next.js, TypeScript, JavaScript, Expo, Kotlin, Redux, React Query, Tailwind, Node.js, Express, GraphQL, Firebase, AWS, Python, Docker, Git, Claude Code, Cursor">
+  <source media="(max-width: 1011px)" srcset="https://raw.githubusercontent.com/irfan106/irfan106/main/assets/skills-mobile.svg" width="308" height="1104">
+  <source media="(max-width: 1295px)" srcset="https://raw.githubusercontent.com/irfan106/irfan106/main/assets/skills.svg" width="846">
+  <source media="(min-width: 1296px)" srcset="https://raw.githubusercontent.com/irfan106/irfan106/main/assets/skills.svg" width="846" height="412">
+  <img src="https://raw.githubusercontent.com/irfan106/irfan106/main/assets/skills.svg" alt="Frontend: React Native, React, TypeScript, JavaScript, Kotlin, Expo, Next.js, React Query, Redux, Zustand, Formik, HTML &amp; CSS, Material UI, Tailwind CSS, Framer Motion, Bootstrap, Storybook. Backend &amp; Cloud: Node.js, Express, GraphQL, Firebase, REST APIs, WebSockets, AWS, Google Cloud, Python, C++, PHP, Laravel. AI-Assisted Development: Claude Code, Cursor, MCP Servers, Codex, Cursor Rules, Figma MCP. Tools &amp; Methods: Git, GitHub, Docker, Jenkins, Fastlane, Maestro, Jest, Postman, Figma, Agile, Jira, DevTools">
 </picture>
 
 ### Trophies
 
 <picture>
   <source media="(max-width: 1011px)" srcset="https://raw.githubusercontent.com/irfan106/irfan106/main/assets/trophies-mobile.svg" width="308" height="388">
-  <source media="(max-width: 1279px)" srcset="https://raw.githubusercontent.com/irfan106/irfan106/main/assets/trophies.svg">
-  <source media="(min-width: 1280px)" srcset="https://raw.githubusercontent.com/irfan106/irfan106/main/assets/trophies.svg" width="831" height="124">
+  <source media="(max-width: 1295px)" srcset="https://raw.githubusercontent.com/irfan106/irfan106/main/assets/trophies.svg" width="846">
+  <source media="(min-width: 1296px)" srcset="https://raw.githubusercontent.com/irfan106/irfan106/main/assets/trophies.svg" width="846" height="126">
   <img src="https://raw.githubusercontent.com/irfan106/irfan106/main/assets/trophies.svg" alt="Winner, Hackathon 2024. Runner-up, AI Hackathon 2025. 1,000+ coding problems solved. Total GitHub contributions, longest streak, and public repositories.">
 </picture>
 

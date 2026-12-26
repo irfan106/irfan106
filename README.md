@@ -1,116 +1,62 @@
-<table width="100%">
-  <tr>
-    <td align="left">
-      <h1>Hi 👋, I'm Irfan</h1>
-      <h4>A Software Developer passionate about building user-friendly products, solving problems, and learning continuously.</h4>
-    </td>
-    <td align="right">
-      <img src="https://komarev.com/ghpvc/?username=irfan106&label=Profile%20views&color=0e75b6&style=flat" alt="Profile Views" />
-    </td>
-  </tr>
-</table>
-
-<p align="center">
-  <a href="https://github.com/ryo-ma/github-profile-trophy">
-    <img src="https://github-profile-trophy.vercel.app/?username=irfan106&theme=onedark&margin-w=15&margin-h=15" alt="GitHub Profile Trophies" />
-  </a>
+<p>
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/whoami-dark-mobile.svg">
+  <source media="(max-width: 600px)" srcset="assets/whoami-light-mobile.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/whoami-dark.svg">
+  <img src="assets/whoami-light.svg" width="100%" alt="Irfan Ali, Software Engineer in Delhi. 2.5+ years of experience. React Native, Expo, Kotlin, React, Next.js, TypeScript, Node.js, Express, GraphQL. 15+ apps and websites shipped, 1,000+ coding problems solved.">
+</picture>
 </p>
 
----
+I build mobile and web products, and I like taking them all the way to production.
 
-## 🚀 About Me
+[Portfolio](https://irfan106-portfolio.netlify.app) · [Resume](https://irfan106-portfolio.netlify.app/Irfan_Ali_Resume.pdf) · [LinkedIn](https://www.linkedin.com/in/irfan106/)
 
-- 👨‍💻 Currently working as a **Software Developer** at **Birla Pivot (Aditya Birla Group)**
-- 💼 Previously part-time at **Visual Alpha**, a Tokyo-based startup  
-- 📱 Built mobile & web apps using **React Native**, **React.js**, **Material-UI**, and **Firebase**  
-- 🧩 Full-stack experience with **TypeScript**, **GraphQL**, **Laravel**  
-- 🧠 Solved **1,000+ DSA problems** on **LeetCode** & **GeeksforGeeks**  
-- 🌱 Exploring **Next.js**, **Machine Learning**, and **clean architecture**  
-- 🎓 B.Tech in **Engineering Physics** from **DTU (Delhi Technological University)**
+### Things I’ve built
 
----
+**[Vaultlet](https://github.com/irfan106/vaultlet)**: an offline Android vault for cards, IDs, and documents.<br>
+The vault key is tied to the PIN (scrypt) and a hardware-backed key in the Android Keystore. 5 custom Kotlin modules, 300+ tests, and no internet permission.<br>
+`React Native` `Expo` `Kotlin` `SQLCipher`
 
-## 🌐 Portfolio & Resume
+**[It’s Your Story](https://itsyourstory.co.in/)**: a community for writing and reading stories.<br>
+GraphQL API with ownership checks on the server, a moderation queue built on Firestore transactions, and a listen mode that detects Hindi or English.<br>
+`React` `TypeScript` `Apollo Server` `Firestore`
 
-- 🔗 **Portfolio**: [portfolio-irfan-2504.netlify.app](https://portfolio-irfan-2504.netlify.app/)  
-- 📄 **Resume**: [Download Here](https://drive.google.com/file/d/1HcjrkGpMVkFDIupr_u3cg5ZVYLx0hAxU/view?usp=sharing)
+**[Pivot Edge](https://play.google.com/store/apps/details?id=com.birlapivot.edge)**: Birla Pivot’s mobile app for field-sales teams.<br>
+I built the WebSocket chat (optimistic updates, exponential backoff, heartbeat watchdog), native Cognito sign-in with PKCE, and a Kotlin module that matches call recordings to leads.<br>
+`React Native` `Expo` `Kotlin` `WebSockets`
 
----
+**[BuildFrom](https://buildfrom.netlify.app/)**: people post problems, vote, and builders pick what is worth building. [[code]](https://github.com/irfan106/buildfrom)<br>
+Time-decay ranking, a logarithmic demand score, and one GraphQL API that runs on Express in development and as a serverless function in production.<br>
+`React` `TypeScript` `GraphQL` `WebGL`
 
-## 🛠️ Languages & Tools
+**[Halal World](https://halal-world.co.in/)**: a travel site for Muslims visiting Japan, South Korea, and Canada. [[code]](https://github.com/irfan106/halalworldfrontend)<br>
+Breadth-first search for train routes, food labels checked against 297 additives in three languages, and about 1,600 pages generated at build time.<br>
+`React` `GraphQL` `Express` `Firestore`
 
-### 🧑‍💻 Languages
+**[Cricket Score Predictor](https://cricket-innings-predictor.onrender.com/)**: predicts an innings total from the score partway through. [[code]](https://github.com/irfan106/cricket-score-predictor)<br>
+One model per format, tested only on whole innings it had never seen, after I found and removed data leakage in the original split.<br>
+`Python` `scikit-learn` `FastAPI` `React`
 
-<table>
-  <tr>
-    <td align="center"><img src="https://skillicons.dev/icons?i=cpp" height="40"/><br />C++</td>
-    <td align="center"><img src="https://skillicons.dev/icons?i=js" height="40"/><br />JavaScript</td>
-    <td align="center"><img src="https://skillicons.dev/icons?i=html" height="40"/><br />HTML</td>
-    <td align="center"><img src="https://skillicons.dev/icons?i=css" height="40"/><br />CSS</td>
-    <td align="center"><img src="https://skillicons.dev/icons?i=py" height="40"/><br />Python</td>
-    <td align="center"><img src="https://skillicons.dev/icons?i=ts" height="40"/><br />TypeScript</td>
-    <td align="center"><img src="https://skillicons.dev/icons?i=php" height="40"/><br />PHP</td>
-  </tr>
-</table>
+**[False Floor](https://false-floor.netlify.app)**: a browser puzzle game where you cannot trust the floor.<br>
+A breadth-first search solver plays every floor during the build. If one cannot be finished, the build stops.<br>
+`Unity` `C#` `WebAssembly`
 
-### ⚙️ Frameworks & Libraries
+[See all projects](https://irfan106-portfolio.netlify.app/projects)
 
-<table>
-  <tr>
-    <td align="center"><img src="https://skillicons.dev/icons?i=react" height="40"/><br />React.js</td>
-    <td align="center"><img src="https://skillicons.dev/icons?i=react" height="40"/><br />React Native</td>
-    <td align="center"><img src="https://skillicons.dev/icons?i=nodejs" height="40"/><br />Node.js</td>
-    <td align="center"><img src="https://skillicons.dev/icons?i=express" height="40"/><br />Express.js</td>
-    <td align="center"><img src="https://skillicons.dev/icons?i=firebase" height="40"/><br />Firebase</td>
-    <td align="center"><img src="https://skillicons.dev/icons?i=graphql" height="40"/><br />GraphQL</td>
-    <td align="center"><img src="https://skillicons.dev/icons?i=laravel" height="40"/><br />Laravel</td>
-    <td align="center"><img src="https://skillicons.dev/icons?i=nextjs" height="40"/><br />Next.js</td>
-    <td align="center"><img src="https://skillicons.dev/icons?i=redux" height="40"/><br />Redux</td>
-    <td align="center"><img src="https://skillicons.dev/icons?i=bootstrap" height="40"/><br />Bootstrap</td>
-  </tr>
-</table>
+### Career
 
-### 🧰 Tools & Platforms
+```text
+$ git log --graph career
 
-<table>
-  <tr>
-    <td align="center"><img src="https://skillicons.dev/icons?i=git" height="40"/><br />Git</td>
-    <td align="center"><img src="https://skillicons.dev/icons?i=github" height="40"/><br />GitHub</td>
-    <td align="center"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bitbucket/bitbucket-original.svg" height="40"/><br />Bitbucket</td>
-    <td align="center"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jira/jira-original.svg" height="80px"/><br />Jira</td>
-    <td align="center"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jenkins/jenkins-original.svg" height="40"/><br />Jenkins</td>
-    <td align="center"><img src="https://skillicons.dev/icons?i=figma" height="40"/><br />Figma</td>
-    <td align="center"><img src="https://skillicons.dev/icons?i=vscode" height="40"/><br />VS Code</td>
-    <td align="center"><img src="https://skillicons.dev/icons?i=netlify" height="40"/><br />Netlify</td>
-    <td align="center"><img src="https://skillicons.dev/icons?i=vercel" height="40"/><br />Vercel</td>
-    <td align="center"><img src="https://skillicons.dev/icons?i=linux" height="40"/><br />Linux</td>
-  </tr>
-</table>
-
----
-
-## 📊 GitHub Stats
-
-<p align="center">
-  <picture>
-    <source 
-      srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=irfan106&layout=compact&theme=radical" 
-      media="(prefers-color-scheme: dark)" />
-    <source 
-      srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=irfan106&layout=compact&theme=default" 
-      media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)" />
-    <img height="180em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=irfan106&layout=compact" alt="Top Languages" />
-  </picture>
-  &nbsp;&nbsp;
-  <picture>
-    <source 
-      srcset="https://github-readme-streak-stats.herokuapp.com/?user=irfan106&theme=radical" 
-      media="(prefers-color-scheme: dark)" />
-    <source 
-      srcset="https://github-readme-streak-stats.herokuapp.com/?user=irfan106&theme=default" 
-      media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)" />
-    <img height="180em" src="https://github-readme-streak-stats.herokuapp.com/?user=irfan106" alt="GitHub Streak" />
-  </picture>
-</p>
-
----
+* Software Engineer
+|   Birla Pivot, 2024 – 2026
+|
+* Software Development Intern
+|   Visual Alpha, 2023
+|
+* Web Development Intern
+|   Genesis Virtue, 2022 – 2023
+|
+* B.Tech in Engineering Physics
+    DTU Delhi, 2020 – 2024
+```

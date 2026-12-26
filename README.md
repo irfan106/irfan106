@@ -4,9 +4,9 @@
 </picture>
 
 <p>
-  <a href="https://irfan106-portfolio.netlify.app"><img src="assets/links/portfolio.svg" width="136" height="44" alt="Portfolio"></a>
-  <a href="https://irfan106-portfolio.netlify.app/Irfan_Ali_Resume.pdf"><img src="assets/links/resume.svg" width="136" height="44" alt="Resume"></a>
-  <a href="https://www.linkedin.com/in/irfan106/"><img src="assets/links/linkedin.svg" width="136" height="44" alt="LinkedIn"></a>
+  <a href="https://irfan106-portfolio.netlify.app"><img src="assets/links/portfolio.svg" width="136" height="58" alt="Portfolio"></a>&nbsp;
+  <a href="https://irfan106-portfolio.netlify.app/Irfan_Ali_Resume.pdf"><img src="assets/links/resume.svg" width="136" height="58" alt="Resume"></a>&nbsp;
+  <a href="https://www.linkedin.com/in/irfan106/"><img src="assets/links/linkedin.svg" width="136" height="58" alt="LinkedIn"></a>
 </p>
 
 <img src="assets/snake.svg" width="100%" alt="A snake eating my GitHub contributions from the last year">

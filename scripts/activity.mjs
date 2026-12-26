@@ -1,4 +1,4 @@
-// Draws the contribution snake and the trophies from live GitHub numbers.
+// Draws the contribution graph and the trophies from live GitHub numbers.
 // Run by .github/workflows/activity.yml, or locally with GITHUB_TOKEN set.
 import { readFileSync, writeFileSync } from "node:fs";
 
@@ -45,104 +45,125 @@ for (const day of years.flatMap(({ weeks }) => weeks.flatMap((week) => week.cont
   longestStreak = Math.max(longestStreak, streak);
 }
 
-// ─── Snake ──────────────────────────────────────────────────
+// ─── False Floor ────────────────────────────────────────────
+// The contribution graph as a floor from the game False Floor. The golem hops from day to day,
+// empty days break away behind it, and only the days with contributions stay standing.
 const LEVELS = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE"];
 const PITCH = 15;
 const CELL = 12;
-const PADDING = 18;
-const LENGTH = 5;
-const STEP_SECONDS = 0.09;
-const columns = lastYear.weeks.length;
-const key = (x, y) => `${x},${y}`;
-const cells = lastYear.weeks.flatMap((week, x) =>
-  week.contributionDays.map((day) => ({ x, y: day.weekday, level: LEVELS.indexOf(day.contributionLevel) })),
-);
-const active = cells.filter((cell) => cell.level);
+const SIDE = 18;
+const TOP = 29;
+const BOTTOM = 16;
+const GOLEM = { width: 26.5, height: 34.5, image: readFileSync(new URL("golem.webp", import.meta.url)).toString("base64") };
+const TIMES = { appear: 0.9, step: 0.3, hop: 0.2, rest: 2, leave: 0.5, rebuild: 1.6, pause: 0.5, fall: 0.6 };
+const TURN_COST = 0.9;
 
-const open = new Set(cells.map((cell) => key(cell.x, cell.y)));
-
-// Shortest way to the closest target. It avoids the body, unless the snake has boxed itself in.
-const findRoute = (path, targets, avoid = LENGTH) => {
-  const seen = new Set(path.slice(-avoid).map(([x, y]) => key(x, y)));
-  const queue = [{ at: path.at(-1) }];
-  for (const node of queue) {
-    const [x, y] = node.at;
-    if (targets.has(key(x, y))) {
-      const route = [];
-      for (let step = node; step.from; step = step.from) route.unshift(step.at);
-      return route;
+// Best walk from the first week to today. It never goes back, and prefers days with contributions.
+const findWalk = (weeks) => {
+  const today = weeks.at(-1).at(-1).y;
+  let options = [{ row: null, score: 0, walk: [] }];
+  weeks.forEach((week, x) => {
+    const level = new Map(week.map((day) => [day.y, day.level]));
+    const best = new Map();
+    for (const { row, score, walk } of options) {
+      for (const from of row === null ? level.keys() : [row]) {
+        if (!level.has(from)) continue;
+        for (const to of level.keys()) {
+          const direction = Math.sign(to - from);
+          const days = Array.from({ length: Math.abs(to - from) + 1 }, (_, index) => from + index * direction);
+          const worked = days.filter((y) => level.get(y)).length;
+          const next = score + worked - TURN_COST * (days.length - 1) - Math.abs(to - 3) * 0.01;
+          if (next > (best.get(to)?.score ?? -Infinity)) {
+            best.set(to, { row: to, score: next, walk: [...walk, ...days.map((y) => ({ x, y, level: level.get(y) }))] });
+          }
+        }
+      }
     }
-    for (const [nextX, nextY] of [[x, y + 1], [x, y - 1], [x - 1, y], [x + 1, y]]) {
-      if (!open.has(key(nextX, nextY)) || seen.has(key(nextX, nextY))) continue;
-      seen.add(key(nextX, nextY));
-      queue.push({ at: [nextX, nextY], from: node });
+    options = [...best.values()];
+  });
+  return options.find(({ row }) => row === today).walk;
+};
+
+const drawFloor = (path, weekCount) => {
+  const weeks = lastYear.weeks
+    .slice(-weekCount)
+    .map((week, x) => week.contributionDays.map((day) => ({ x, y: day.weekday, level: LEVELS.indexOf(day.contributionLevel) })));
+  const walk = findWalk(weeks);
+  const landing = (index) => TIMES.appear + index * TIMES.step;
+  const arrived = landing(walk.length - 1);
+  const gone = arrived + TIMES.rest + TIMES.leave;
+  const seconds = gone + TIMES.rebuild + TIMES.pause;
+  const at = (time) => `${+((time / seconds) * 100).toFixed(2)}%`;
+
+  const width = weeks.length * PITCH - (PITCH - CELL) + SIDE * 2;
+  const height = 7 * PITCH - (PITCH - CELL) + TOP + BOTTOM;
+  const place = ({ x, y }, lift = 0) => `transform:translate(${x * PITCH}px,${+(y * PITCH - lift).toFixed(1)}px)`;
+
+  const [first, last] = [walk[0], walk.at(-1)];
+  const hops = walk.slice(1).map((day, index) => {
+    const land = landing(index + 1);
+    const before = walk[index];
+    const middle = { x: (before.x + day.x) / 2, y: (before.y + day.y) / 2 };
+    return `${at(land - TIMES.hop)}{${place(before)}}${at(land - TIMES.hop / 2)}{${place(middle, 5)}}${at(land)}{${place(day)}}`;
+  });
+  const golemMoves = `0%{${place(first, 16)};opacity:0}${at(0.55)}{${place(first)};opacity:1}${hops.join("")}${at(gone - TIMES.leave)}{${place(last)};opacity:1}${at(gone)},100%{${place(last, 14)};opacity:0}`;
+
+  // A week breaks once the golem has left it. Today breaks when the golem leaves the board.
+  const leaves = weeks.map((_, x) => {
+    const index = walk.findLastIndex((day) => day.x === x);
+    return { row: walk[index].y, time: index === walk.length - 1 ? gone - TIMES.leave : landing(index + 1) - TIMES.hop / 2 };
+  });
+  const falls = leaves
+    .map(({ time }, x) => {
+      const back = gone + (x / weeks.length) * (TIMES.rebuild - 0.75);
+      return `@keyframes f${x}{0%,${at(time)}{transform:none;opacity:1}${at(time + TIMES.fall * 0.35)}{transform:translateY(1.5px) rotate(${x % 2 ? 5 : -5}deg);opacity:1}${at(time + TIMES.fall)}{transform:translateY(15px) rotate(${x % 2 ? 16 : -16}deg) scale(.5);opacity:0}${at(back)}{transform:translateY(7px) scale(.7);opacity:0}${at(back + 0.4)},100%{transform:none;opacity:1}}.f${x}{animation-name:f${x}}`;
+    })
+    .join("\n");
+
+  const stepped = new Map(walk.map((day, index) => [`${day.x},${day.y}`, index]));
+  const cracks = [];
+  const tiles = weeks.flat().map(({ x, y, level }) => {
+    const [left, top] = [x * PITCH, y * PITCH];
+    const tile = `<rect class="c${level}" x="${left}" y="${top}" width="${CELL}" height="${CELL}" rx="2.5"/>`;
+    if (level) return tile;
+    const delay = Math.abs(y - leaves[x].row) * 0.05;
+    const step = stepped.get(`${x},${y}`);
+    let crack = "";
+    if (step !== undefined) {
+      const land = landing(step);
+      cracks.push(`@keyframes k${step}{0%,${at(land - 0.02)}{opacity:0}${at(land + 0.04)},${at(gone)}{opacity:1}${at(gone + 0.01)},100%{opacity:0}}.k${step}{animation-name:k${step}}`);
+      crack = `<path class="k k${step}" d="M${left + 1} ${top + 4}l3.5 2 1-3.5m-1 3.5 2 2.5 4-1.5m-4 1.5-1.5 3"/>`;
     }
-  }
-  return avoid > 1 ? findRoute(path, targets, avoid - 1) : null;
-};
+    return `<g class="f f${x}"${delay ? ` style="animation-delay:${+delay.toFixed(2)}s"` : ""}>${tile}${crack}</g>`;
+  });
 
-const outside = LENGTH + 2;
-const startRow = 3;
-const path = Array.from({ length: outside + 2 }, (_, index) => [index - outside, startRow]);
-const food = new Set(active.map((cell) => key(cell.x, cell.y)));
-const eatenAt = new Map();
-path.forEach(([x, y], step) => food.delete(key(x, y)) && eatenAt.set(key(x, y), step));
-const visit = ([x, y]) => {
-  path.push([x, y]);
-  if (food.delete(key(x, y))) eatenAt.set(key(x, y), path.length - 1);
-};
-for (let route = findRoute(path, food); route; route = findRoute(path, food)) route.forEach(visit);
-const [exitX, exitY] = path.at(-1);
-for (let x = exitX + 1; x <= columns + outside; x += 1) visit([x, exitY]);
-
-const steps = path.length - 1;
-const seconds = steps * STEP_SECONDS;
-const percent = (step) => `${+((step / steps) * 100).toFixed(3)}%`;
-const isCorner = (index) => {
-  const [before, here, after] = [path[index - 1], path[index], path[index + 1]];
-  return !before || !after || after[0] - here[0] !== here[0] - before[0] || after[1] - here[1] !== here[1] - before[1];
-};
-const moves = path
-  .map(([x, y], index) => isCorner(index) && `${percent(index)}{transform:translate(${x * PITCH}px,${y * PITCH}px)}`)
-  .filter(Boolean)
-  .join("");
-
-const width = columns * PITCH - (PITCH - CELL) + PADDING * 2;
-const height = 7 * PITCH - (PITCH - CELL) + PADDING * 2;
-save(
-  "snake",
-  `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${lastYear.totalContributions.toLocaleString("en-US")} GitHub contributions in the last year">
+  save(
+    path,
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="The golem from False Floor crossing my GitHub contributions">
 <style>
-svg{--p:#0d1117;--b:#30363d;--c0:#1a212a;--c1:#0e4a22;--c2:#1f7a35;--c3:#2ea043;--c4:#56d364;--s:#f0f6fc}
-@media(prefers-color-scheme:light){svg{--p:#fff;--b:#d1d9e0;--c0:#eff2f5;--c1:#aceebb;--c2:#4ac26b;--c3:#2da44e;--c4:#116329;--s:#1f2328}}
+svg{--p:#0d1117;--b:#30363d;--c0:#1c232c;--c1:#0e4a22;--c2:#1f7a35;--c3:#2ea043;--c4:#56d364;--s:#010409}
+@media(prefers-color-scheme:light){svg{--p:#fff;--b:#d1d9e0;--c0:#e6eaef;--c1:#aceebb;--c2:#4ac26b;--c3:#2da44e;--c4:#116329;--s:#59636e}}
 .p{fill:var(--p);stroke:var(--b)}${[0, 1, 2, 3, 4].map((level) => `.c${level}{fill:var(--c${level})}`).join("")}
-.s{fill:var(--s);animation:m ${seconds.toFixed(2)}s linear infinite}
-g rect{animation-duration:${seconds.toFixed(2)}s;animation-iteration-count:infinite}
-@keyframes m{${moves}}
-${active
-  .map(({ x, y, level }, index) => {
-    const at = eatenAt.get(key(x, y));
-    return at === undefined ? "" : `@keyframes e${index}{0%,${percent(at - 0.5)}{fill:var(--c${level})}${percent(at)},98%{fill:var(--c0)}}#e${index}{animation-name:e${index}}`;
-  })
-  .join("\n")}
-@media(prefers-reduced-motion:reduce){g rect{animation:none!important}.s{display:none}}
+.k{fill:none;stroke:var(--p);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.s{fill:var(--s);opacity:.45}
+.f,.k,.g{animation:${seconds.toFixed(2)}s linear infinite}
+.f{transform-box:fill-box;transform-origin:center;animation-timing-function:ease-in}
+.g{animation-name:g;${place(last)}}
+@keyframes g{${golemMoves}}
+${falls}
+${cracks.join("\n")}
+@media(prefers-reduced-motion:reduce){.f,.k,.g{animation:none}}
 </style>
 <rect class="p" x=".5" y=".5" width="${width - 1}" height="${height - 1}" rx="10"/>
-<g transform="translate(${PADDING} ${PADDING})">
-${cells
-  .filter((cell) => !cell.level)
-  .map((cell) => `<rect class="c0" x="${cell.x * PITCH}" y="${cell.y * PITCH}" width="${CELL}" height="${CELL}" rx="2.5"/>`)
-  .join("")}
-${active
-  .map((cell, index) => `<rect id="e${index}" class="c${cell.level}" x="${cell.x * PITCH}" y="${cell.y * PITCH}" width="${CELL}" height="${CELL}" rx="2.5"/>`)
-  .join("")}
-${Array.from({ length: LENGTH }, (_, index) => {
-  const size = +(13 - index * 1.4).toFixed(1);
-  const offset = +((CELL - size) / 2).toFixed(2);
-  return `<rect class="s" x="${offset}" y="${offset}" width="${size}" height="${size}" rx="${+(size / 3).toFixed(1)}" style="animation-delay:${(index * STEP_SECONDS - seconds).toFixed(3)}s"/>`;
-}).join("")}
+<g transform="translate(${SIDE} ${TOP})">
+${tiles.join("")}
+<g class="g"><ellipse class="s" cx="${CELL / 2}" cy="${CELL - 2}" rx="8.5" ry="2.6"/><image x="${CELL / 2 - GOLEM.width / 2}" y="${CELL - 1 - GOLEM.height}" width="${GOLEM.width}" height="${GOLEM.height}" href="data:image/webp;base64,${GOLEM.image}"/></g>
 </g></svg>`,
-);
+  );
+  console.log(path, `${width}x${height}`, `${walk.length} steps`, `${seconds.toFixed(1)}s`);
+};
+drawFloor("false-floor", 53);
+drawFloor("false-floor-mobile", 18);
 
 // ─── Trophies ───────────────────────────────────────────────
 const TONES = { gold: ["#e3b341", "#9a6700"], silver: ["#b7c0ca", "#6e7781"], green: ["#3fb950", "#1a7f37"] };

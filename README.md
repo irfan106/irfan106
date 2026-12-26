@@ -1,13 +1,16 @@
-<p>
-<picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/whoami-dark-mobile.svg">
-  <source media="(max-width: 600px)" srcset="assets/whoami-light-mobile.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/whoami-dark.svg">
-  <img src="assets/whoami-light.svg" width="100%" alt="Irfan Ali, Software Engineer in Delhi. 2.5+ years of experience. React Native, Expo, Kotlin, React, Next.js, TypeScript, Node.js, Express, GraphQL. 15+ apps and websites shipped, 1,000+ coding problems solved.">
-</picture>
-</p>
+```text
+irfan@github:~$ cat about.txt
 
-I build mobile and web products, and I like taking them all the way to production.
+mobile   React Native, Expo, Kotlin
+web      React, Next.js, TypeScript
+backend  Node.js, Express, GraphQL
+data     Firestore, WebSockets, AWS
+ai       Claude Code, Cursor, MCP
+
+shipped  15+ apps and websites
+solved   1,000+ coding problems
+awards   hackathon win, runner-up
+```
 
 [Portfolio](https://irfan106-portfolio.netlify.app) · [Resume](https://irfan106-portfolio.netlify.app/Irfan_Ali_Resume.pdf) · [LinkedIn](https://www.linkedin.com/in/irfan106/)
 
